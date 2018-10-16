@@ -36,8 +36,8 @@ Notice how the `==` overload implicitly searches the list like its equivalent RF
 If you want to do more advanced model mappings, you can also inherit from and override elements of our MapperProfile.
 
 ```c#
-namespace Linq2Ldap.IntegrationTest.RemoteFilterEvaluation {
-    public class MyMapperProfile<T>: MapperProfile<T>
+namespace MyApp {
+    public class MyMapperProfile<T>: Linq2Ldap.MapperProfile<T>
         where T: class, IEntry
     {
 
