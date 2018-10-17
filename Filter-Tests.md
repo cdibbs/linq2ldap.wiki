@@ -15,7 +15,9 @@ The author of this library apologizes for implementing this as an extension meth
 
 ```c#
 (Model m) => m.Has("somecustomprop");
+
 // Compiled result: (somecustomprop=*)
+
 ```
 
 This is synonymous with `.Matches("*")` and is an existence check.
@@ -24,7 +26,9 @@ This is synonymous with `.Matches("*")` and is an existence check.
 
 ```c#
 (Model m) => m.Mail.Approx("a value*of some kind");
+
 // Compiled result: (mail~=a value*of some kind)
+
 ```
 
 Performs an LDAP `~=` approximate match.
