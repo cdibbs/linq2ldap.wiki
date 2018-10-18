@@ -1,16 +1,14 @@
 This library functions via a LINQ-to-LDAP transpiler. Given an `Expression<Func<T, bool>>`, the transpiler will output an [RFC 1960] filter string. Like many LINQ providers, this transpiler implements only the subset of LINQ relevant to the destination language. This document provides a comprehensive list of supported features within that subset.
 
-## Boolean Algebra
-
-The `&&`, `||`, and `!` boolean operators are supported. RFC 1960 supports the same ones, and they map to
-`(&(expr1)(expr2))`, `(|(expr1)(expr2))`, and `(!expr)`, respectively.
-
-## Comparison Operators
+## Operators
 
 Translation Table
 
 | LINQ  | 1960         | English
 |-------|--------------|---------
+|  &&   |  (&(a)(b))   | Logical And
+|  \|\|   |  (\|(a)(b))   | Logical Or
+|  !    |  (!(a))      | Not
 |  <    |  (!(a>=b))   | Less than*
 |  >    |  (!(a<=b))   | Greater than*
 | <=    |   a <= b     | Less than or equal
@@ -24,6 +22,9 @@ Translation Table
 For unsupported operators (denoted with [methods]), there are several ways to achieve the
 desired LDAP expression. For example, an existence check can be done with
 `model.prop.Matches("*")` or `model.Has("prop")`.
+
+**\*** The strictly greater-than and less-than operators don't exist in RFC 1960. Hence, we emulate them
+by negating the opposite non-strict operator.
 
 ## Methods
 
@@ -53,7 +54,7 @@ in order to give the appropriate alias to the transpiler.
 (Model m) => m.Properties["somecustomprop"] == "something";
 ```
 
-## Value accesses
+## Value accessors
 
 Strings, chars, and integer constants may be used within expressions. Likewise, variables defined in the outer scope
 of the Expression may also be accessed.
