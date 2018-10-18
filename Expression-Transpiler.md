@@ -4,17 +4,17 @@ This library functions via a LINQ-to-LDAP transpiler. Given an `Expression<Func<
 
 Translation Table
 
-| LINQ  | 1960         | English
-|-------|--------------|---------
-|  &&   |  (&(a)(b))   | Logical And
-|  \|\|   |  (\|(a)(b))   | Logical Or
-|  !    |  (!(a))      | Not
-|  <    |  (!(a>=b))   | Less than*
-|  >    |  (!(a<=b))   | Greater than*
-| <=    |   a <= b     | Less than or equal
-| >=    |   a >= b     | Greater than or equal
-| ==    |   a = b      | Equal
-| !=    |   (!(a=b))   | Not equal
+| LINQ    | LDAP         | English
+|---------|--------------|---------
+|  &&     |  (&(a)(b))   | Logical And
+|  \|\|   |  (\|(a)(b))  | Logical Or
+|  !      |  (!(a))      | Not
+|  <      |  (!(a>=b))   | Less than*
+|  >      |  (!(a<=b))   | Greater than*
+| <=      |   a <= b     | Less than or equal
+| >=      |   a >= b     | Greater than or equal
+| ==      |   a = b      | Equal
+| !=      |   (!(a=b))   | Not equal
 |[methods]|   a ~= b     | Approximately equal
 |[methods]|   a = abc*   | Matches pattern
 |[methods]|   a = *      | Exists
@@ -71,4 +71,4 @@ var expr3 = (Model m) => m.SomeOtherProp == "something";
 ```
 
 [RFC 1960]: https://tools.ietf.org/html/rfc1960
-[methods]: filter_methods
+[methods]: filter-methods
