@@ -1,0 +1,73 @@
+This library functions via a LINQ-to-LDAP transpiler. Given an `Expression<Func<T, bool>>`, the transpiler will output an [RFC 1960] filter string. Like many LINQ providers, this transpiler implements only the subset of LINQ relevant to the destination language. This document provides a comprehensive list of supported features within that subset.
+
+## Boolean Algebra
+
+The `&&`, `||`, and `!` boolean operators are supported. RFC 1960 supports the same ones, and they map to
+`(&(expr1)(expr2))`, `(|(expr1)(expr2))`, and `(!expr)`, respectively.
+
+## Comparison Operators
+
+Translation Table
+
+| LINQ  | 1960         | English
+|-------|--------------|---------
+|  <    |  (!(a>=b))   | Less than*
+|  >    |  (!(a<=b))   | Greater than*
+| <=    |   a <= b     | Less than or equal
+| >=    |   a >= b     | Greater than or equal
+| ==    |   a = b      | Equal
+| !=    |   (!(a=b))   | Not equal
+|[methods]|   a ~= b     | Approximately equal
+|[methods]|   a = abc*   | Matches pattern
+|[methods]|   a = *      | Exists
+
+For unsupported operators (denoted with [methods]), there are several ways to achieve the
+desired LDAP expression. For example, an existence check can be done with
+`model.prop.Matches("*")` or `model.Has("prop")`.
+
+## Methods
+
+Arbitrary method calls within Linq2Ldap Expressions are not permitted, with exception to the methods documented
+on the Filter methods page.
+
+## Property/Attribute references
+
+LDAP properties can be referenced in three ways:
+
+**1.** An indexer on the model deriving from IEntry.
+
+```c#
+(Model m) => m["somecustomprop"] == "something";
+```
+
+**2.** An alias you define on a custom model. In this case, you will need to use the `LDAPField` property attribute
+in order to give the appropriate alias to the transpiler.
+
+```c#
+(Model m) => m.SomeCustomProp == "something";
+```
+
+**3.** Using the Properties bag directly.
+
+```c#
+(Model m) => m.Properties["somecustomprop"] == "something";
+```
+
+## Value accesses
+
+Strings, chars, and integer constants may be used within expressions. Likewise, variables defined in the outer scope
+of the Expression may also be accessed.
+
+```c#
+// Invalid:
+var expr = (Model m) => m.SomeProp == Math.sqrt(400);
+
+// Valid:
+var b = Math.sqrt(400);
+var expr = (Model m) => m.SomeLDAPIntProp == b;
+var expr2 = (Model m) => m.SomeLDAPIntProp == 20;
+var expr3 = (Model m) => m.SomeOtherProp == "something";
+```
+
+[RFC 1960]: https://tools.ietf.org/html/rfc1960
+[methods]: filter_methods
