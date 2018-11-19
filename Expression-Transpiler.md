@@ -1,4 +1,4 @@
-This library functions via a LINQ-to-LDAP transpiler. Given an `Expression<Func<T, bool>>`, the transpiler will output an [RFC 1960] filter string. Like many LINQ providers, this transpiler implements only the subset of LINQ relevant to the destination language. This document provides a comprehensive list of supported features within that subset.
+The Linq2Ldap.Core library upon which Linq2Ldap and Linq2Ldap.Protocols are built can translate Expressions into LDAP filter strings. That is, given an `Expression<Func<T, bool>>`, the transpiler will output an [RFC 1960] filter string. Like many LINQ providers, this transpiler implements only the subset of LINQ relevant to the destination language. This document provides an overview of the supported features within that subset.
 
 ## Operators
 
