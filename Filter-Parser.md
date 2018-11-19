@@ -1,4 +1,3 @@
-# Filter Parser
 Just as this library can translate Expressions to LDAP filter strings, it can also parse LDAP filter strings back into Expressions.
 
 ```c#
