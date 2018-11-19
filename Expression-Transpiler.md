@@ -11,13 +11,13 @@ Translation Table
 |  !      |  (!(a))      | Not
 |  <      |  (!(a>=b))   | Less than*
 |  >      |  (!(a<=b))   | Greater than*
-| <=      |   a <= b     | Less than or equal
-| >=      |   a >= b     | Greater than or equal
-| ==      |   a = b      | Equal
-| !=      |   (!(a=b))   | Not equal
-|[methods]|   a ~= b     | Approximately equal
-|[methods]|   a = abc*   | Matches pattern
-|[methods]|   a = *      | Exists
+| <=      |  (a <= b)    | Less than or equal
+| >=      |  (a >= b)    | Greater than or equal
+| ==      |  (a = b)     | Equal
+| !=      |  (!(a=b))    | Not equal
+|[methods]|  (a ~= b)    | Approximately equal
+|[methods]|  (a = abc*)  | Matches pattern
+|[methods]|  (a = *)     | Exists
 
 For unsupported operators (denoted with [methods]), there are several ways to achieve the
 desired LDAP expression. For example, an existence check can be done with
