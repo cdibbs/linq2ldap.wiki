@@ -1,4 +1,4 @@
-The main goal of this library was to improve how well you could test and maintain your LDAP filters. Read on to get a rough idea of how you might accomplish this.
+The main goal of this library was to facilitate testing, maintaining, and perhaps even reusing the logic within your LDAP filters. Read on to get a rough idea of how you might accomplish this.
 
 ## Expression reuse
 
