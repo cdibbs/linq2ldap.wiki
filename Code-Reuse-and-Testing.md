@@ -64,4 +64,4 @@ The alternative is either integration-testing your expressions against an LDAP s
 hard to implement, or--worse--manually testing them, which, with even just a few, would be like trying
 to maintain a sandcastle in the tide.
 
-[1]: https://github.com/cdibbs/linq2ldap/blob/master/Linq2Ldap/Specification.cs#L42
+[1]: https://github.com/cdibbs/linq2ldap.core/blob/master/Linq2Ldap.Core/Specification.cs#L42
