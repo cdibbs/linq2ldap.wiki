@@ -29,7 +29,7 @@ by negating the opposite non-strict operator.
 ## Methods
 
 Arbitrary method calls within Linq2Ldap Expressions are not permitted, with exception to the methods documented
-on the Filter methods page.
+on the [Filter methods][methods] page. If you only want to retrieve a value from a method, do so outside of the Expression and assign it to a variable. Access the variable within the Expression.
 
 ## Property/Attribute references
 
@@ -68,6 +68,24 @@ var b = Math.sqrt(400);
 var expr = (Model m) => m.SomeLDAPIntProp == b;
 var expr2 = (Model m) => m.SomeLDAPIntProp == 20;
 var expr3 = (Model m) => m.SomeOtherProp == "something";
+```
+
+## Canonical true/false
+Some LDAP implementations define a constant true and false as `(&)` and `(|)`, respectively. This is often useful for programmatic query building. For this reason, we support the true and false constants in Linq2Ldap.
+
+```c#
+var expr = (Model m) => true; // result: "(&)"
+var expr = (Model m) => false; // result: "(|)"
+```
+
+Here is how you might use that for query building with the Specification pattern.
+
+```c#
+var spec = Specification<Model>.True;
+for (var i=0; i<parts.Length; i++) {
+    var p = parts[i];
+    spec = spec.And(m => m["email"].Contains(d));
+}
 ```
 
 [RFC 1960]: https://tools.ietf.org/html/rfc1960
