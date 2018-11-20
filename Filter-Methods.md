@@ -1,3 +1,15 @@
+### `bool Contains(string substr)`
+### `bool EndsWith(string substr)`
+### `bool StartsWith(string substr)`
+These methods check whether the LDAP property contains a value that contains the given substring. They are the familiar special cases of `Matches`, below. Depending on how you setup your models, these methods can each refer to one of several different methods, including the built-in string extension methods.
+
+```c#
+                                               // Compiled results:
+(Model m) => m.SomeProp.Contains("something"); // (someprop=*something*)
+(Model m) => m.Mail.EndsWith("@example.com");  // (mail=*@example.com)
+(Model m) => m.Name.StartsWith("will");        // (name=will*)
+```
+
 ### `bool Matches(this string val, string expr)`
 
 Emulates an LDAP match. The explicit parameter, `expr`, can be any string that would be used on the right-hand side of an LDAP `=` filter.
@@ -5,8 +17,8 @@ Emulates an LDAP match. The explicit parameter, `expr`, can be any string that w
 ```c#
                                                 // Compiled results:
 (Model m) => m.SomeProp.Matches("*");           // (someprop=*)
-(Model m) => m.SomeProp.Matches("555-*");       // (someprop=555-*), same as .BeginsWith("555-")
-(Model m) => m.SomeProp.Matches("abc*jkl*xyz"); // (someprop=abc*jkl*xyz)
+(Model m) => m.Phone.Matches("555-*");          // (phone=555-*), same as .BeginsWith("555-")
+(Model m) => m.Alphabet.Matches("abc*jkl*xyz"); // (alphabet=abc*jkl*xyz)
 ```
 
 To provide for custom types, you can also subclass one of the BaseLDAP* classes which have the following
