@@ -1,11 +1,18 @@
-There are several ways to create models. Your models can all inherit from `Entry`, which includes a Properties bag and DN property for you, or they can implement `IEntry`. Since the Properties bag will contain all loaded attributes, the other fields should be regarded as convenience aliases. They can be used in `Expressions` along with `model[key]` references.
+There are several ways to create directory entry models, but first, you should decide if you need to. If you are content referencing your properties by key, then you can use the default `Linq2Ldap.Core.Models.Entry` model.
 
-## Attributes
+```c#
+Expression<Func<Entry, bool>> expr
+  = e => e["mail"].EndsWith("gmail.com") && e["samaccountname"] == myName;
+```
 
-This is the recommended approach. All fields not marked with `[LDAPField]` will be ignored.
-The others will use the attribute name to pull it from the Properties bag (also called Attributes)
-and map according to whether its a `string[]` or `string`. If the latter, the first entry in the
-Properties bag will be used.
+This is a simple way to get started.
+
+## Custom models
+
+You can also subclass `Entry` in order to add custom-typed, convenience properties that insulate your code base from any changes. They can be used directly in an `Expression<Func<TEntry, bool>>`.
+
+All properties must be marked with `[LDAPField(string key)]`. Any that aren't marked will be ignored. The key
+will be used to find the value in the `Attributes` bag, and the property's value will be set at load-time. Single-valued property types will use the first entry in the value list, if available, while many-valued types will use all of them.
 
 ```c#
 using Linq2Ldap.Attributes;
@@ -13,9 +20,8 @@ using Linq2Ldap.Models;
 
 namespace MyApp {
     public class MyModel: Entry {
-
         [LDAPField("mail")]
-        public string Mail { get; set; }
+        public LDAPString Mail { get; set; }
 
         [LDAPField("alt-mails")]
         public LDAPStringList AltMails { get; set; }
@@ -23,43 +29,13 @@ namespace MyApp {
 }
 ```
 
-With respect to the second property, `AltMails`, using the type `LDAPStringList` will let you run LINQ Expressions over an array in the same way LDAP does:
+With respect to the second property, `AltMails`, using the type `LDAPStringList` will let you run LINQ Expressions over multiple values in the same way LDAP does:
 
 ```c#
-(MyModel m) => m.AltMails == "one-of-them@example.com";
+(MyModel m) => m.AltMails == "one-of-them@example.com"; // returns true, if any AltMails matches.
 ```
 
-Notice how the `==` overload implicitly searches the list like its equivalent RFC 1960 filter: `(alt-mails=one-of-them@example.com)`. When compiled to a filter, that's exactly what the output would be.
+As you can see, the many-valued property types overload `==` to implicitly search the list like the equivalent RFC 1960 filter: `(alt-mails=one-of-them@example.com)`. When compiled to a filter, that's exactly what the output would be.
 
-## Mapper Overrides
-
-If you want to do more advanced model mappings, you can also inherit from and override elements of our MapperProfile.
-
-```c#
-namespace MyApp {
-    public class MyMapperProfile<T>: Linq2Ldap.MapperProfile<T>
-        where T: class, IEntry
-    {
-
-        public MyMapperProfile(): base() {
-            // Your overrides
-
-        }
-    }
-}
-```
-
-```c#
-using AutoMapper;
-using AutoMapper.EquivalencyExpression;
-
-// ...
-
-var myMapper = new MapperConfiguration(cfg => {
-   cfg.AddProfile<MyMapperProfile<T>>();
-   cfg.AddCollectionMappers();
-).CreateMapper();
-var searcher = new LinqDirectorySearcher<T>(Entry, myMapper);
-```
-
-
+## Advanced
+If the default `Entry` class doesn't suit your needs, you could also provide your own, custom implementation of its interface, `IEntry`. Likewise, if the available field types don't suit, you can subclass `BaseLdapType<,>` and `BaseLdapManyType<,>`. Take a look at the implementation of `LdapInt`, `LdapString`, and `LdapStringList` for guidance.
