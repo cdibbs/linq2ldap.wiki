@@ -21,15 +21,16 @@ Emulates an LDAP match. The explicit parameter, `expr`, can be any string that w
 (Model m) => m.Alphabet.Matches("abc*jkl*xyz"); // (alphabet=abc*jkl*xyz)
 ```
 
-To provide for custom types, you can also subclass one of the BaseLDAP* classes which have the following
+To provide for custom types, you can also subclass one of the BaseLdap* classes which have the following
 overloads available:
 
 ```c#
-bool Matches<T, U>(this BaseLDAPManyType<T, U> source, string pattern)
+bool Matches<T, U>(this BaseLdapManyType<T, U> source, string pattern)
    where T: IComparable
    where U: class, IConverter<List<T>>;
-bool Matches<T>(this BaseLDAPType<T> source, string pattern)
-   where T: IComparable;
+bool Matches<T>(this BaseLdapType<T, U> source, string pattern)
+   where T: IComparable
+   where U: class, IConverter<T>;
 ```
 
 The author of this library apologizes for implementing this as an extension method. However, in this case, it is justified, since we want the method to work even when the instance is null (say, for an existence check).
@@ -56,13 +57,14 @@ Performs an LDAP `~=` approximate match.
 
 ```
 
-To provide for custom types, you can also subclass one of the BaseLDAP* classes which have the following
+To provide for custom types, you can also subclass one of the BaseLdap* classes which have the following
 overloads available:
 
 ```c#
-bool Approx<T, U>(this BaseLDAPManyType<T, U> source, string pattern)
+bool Approx<T, U>(this BaseLdapManyType<T, U> source, string pattern)
             where T: IComparable
             where U: class, IConverter<List<T>>;
-bool Approx<T>(this BaseLDAPType<T> source, string pattern)
-            where T: IComparable;
+bool Approx<T>(this BaseLdapType<T> source, string pattern)
+            where T: IComparable
+            where U: class, IConverter<T>
 ```
