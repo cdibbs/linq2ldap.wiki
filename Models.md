@@ -11,7 +11,7 @@ This is a simple way to get started.
 
 You can also subclass `Entry` in order to add custom-typed, convenience properties that insulate your code base from any changes. They can be used directly in an `Expression<Func<TEntry, bool>>`.
 
-All properties must be marked with `[LDAPField(string key)]`. Any that aren't marked will be ignored. The key
+All properties must be marked with `[LdapField(string key)]`. Any that aren't marked will be ignored. The key
 will be used to find the value in the `Attributes` bag, and the property's value will be set at load-time. Single-valued property types will use the first entry in the value list, if available, while many-valued types will use all of them.
 
 ```c#
@@ -20,16 +20,16 @@ using Linq2Ldap.Models;
 
 namespace MyApp {
     public class MyModel: Entry {
-        [LDAPField("mail")]
-        public LDAPString Mail { get; set; }
+        [LdapField("mail")]
+        public LdapString Mail { get; set; }
 
-        [LDAPField("alt-mails")]
-        public LDAPStringList AltMails { get; set; }
+        [LdapField("alt-mails")]
+        public LdapStringList AltMails { get; set; }
     }
 }
 ```
 
-With respect to the second property, `AltMails`, using the type `LDAPStringList` will let you run LINQ Expressions over multiple values in the same way LDAP does:
+With respect to the second property, `AltMails`, using the type `LdapStringList` will let you run LINQ Expressions over multiple values in the same way LDAP does:
 
 ```c#
 (MyModel m) => m.AltMails == "one-of-them@example.com"; // returns true, if any AltMails matches.
