@@ -1,6 +1,7 @@
 ## Table of Contents
 
 * [Code Reuse and Testing](Code-Reuse-And-Testing)
+* [Development Setup](Development-Setup)
 * [Expression Transpiler](Expression-Transpiler)
 * [Filter Methods](Filter-Methods)
 * [Filter Parser](Filter-Parser)
