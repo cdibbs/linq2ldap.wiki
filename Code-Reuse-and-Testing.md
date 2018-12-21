@@ -2,7 +2,7 @@ The main goal of this library was to facilitate testing, maintaining, and perhap
 
 ## Expression reuse
 
-Beyond the filter transpiler, this library also contains an implementation of the Specification pattern
+In Linq2Ldap.ExampleCommon, there is an implementation of the Specification pattern
 (in case you don't already have your own) to wrap your Expressions and improve code reuse and testability.
 It facilitates the [otherwise abstruse][1] ability to glue your Expressions together with And and Or.
 
