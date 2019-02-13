@@ -12,4 +12,4 @@ This library can translate in both directions between Expressions and LDAP filte
 
 **Supported examples include:** comparisons, logical operators, variables, constants, and substring extension methods.
 
-**Unsupported examples include:** arbitrary method calls, arithmetic o (+, -, etc)perators, and uncommon string extensions.
+**Unsupported examples include:** arbitrary method calls, arithmetic operators, and uncommon string extensions.
