@@ -84,9 +84,11 @@ Here is how you might use that for query building with the Specification pattern
 var spec = Specification<Model>.True;
 for (var i=0; i<parts.Length; i++) {
     var p = parts[i];
-    spec = spec.And(m => m["email"].Contains(d));
+    spec = spec.And(m => m["email"].Contains(p));
 }
 ```
+
+Please keep in mind that, since some implementations don't support canonical true/false, if you use it, you lose portability. You can of course avoid that by instead starting your specifications with the first term of your loop.
 
 [RFC 1960]: https://tools.ietf.org/html/rfc1960
 [methods]: filter-methods
