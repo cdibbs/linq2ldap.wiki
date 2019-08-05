@@ -1,4 +1,4 @@
-The Linq2Ldap.Core library upon which Linq2Ldap and Linq2Ldap.Protocols are built can translate Expressions into LDAP filter strings. That is, given an `Expression<Func<T, bool>>`, the transpiler will output an [RFC 1960] filter string. Like many LINQ providers, this transpiler implements only the subset of LINQ relevant to the destination language. This document provides an overview of the supported features within that subset.
+The Linq2Ldap.Core library upon which Linq2Ldap and Linq2Ldap.Protocols are built can translate Expressions into LDAP filter strings. That is, given an `Expression<Func<T, bool>>`, the transpiler will output an [RFC 4515] (or [2254]/[1960]) filter string. Like many LINQ providers, this transpiler implements only the subset of LINQ relevant to the destination language. This document provides an overview of the supported features within that subset.
 
 ## Operators
 
@@ -90,5 +90,7 @@ for (var i=0; i<parts.Length; i++) {
 
 Please keep in mind that, since some implementations don't support canonical true/false, if you use it, you lose portability. You can of course avoid that by instead starting your specifications with the first term of your loop.
 
-[RFC 1960]: https://tools.ietf.org/html/rfc1960
+[RFC 4515]: https://tools.ietf.org/html/rfc4515
+[2254]: https://tools.ietf.org/html/rfc2254
+[1960]: https://tools.ietf.org/html/rfc1960
 [methods]: filter-methods
