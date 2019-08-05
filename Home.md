@@ -13,3 +13,7 @@ This library can translate in both directions between Expressions and LDAP filte
 **Supported examples include:** comparisons, logical operators, variables, constants, and substring extension methods.
 
 **Unsupported examples include:** arbitrary method calls, arithmetic operators, and uncommon string extensions.
+
+For notes on how to work around unsupported LINQ expressions, please check out [the methods section]. Usually, this boils down to performing the unsupported operations outside of the LINQ expression.
+
+[the methods section]: https://github.com/cdibbs/linq2ldap/wiki/Expression-Transpiler#methods
