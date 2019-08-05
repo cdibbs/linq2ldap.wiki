@@ -15,8 +15,8 @@ are noted.
    current solution, e.g., extend from BaseLdapManyType<,> is inelegant. It should implement
    IComparable for local sorting.
 5. LdapField should accept more options, like overriding case sensitivity.
-6. Implement the [three most recent standards][stdslist] for LDAP filter strings
-   and provide an option to switch between them.
+6. Done. ~~Implement the [three most recent standards][stdslist] for LDAP filter strings
+   and provide an option to switch between them.~~
    - RFC 1558 (ignored) - original recommendation.
    - RFC 1960 - first recommendation supported by this library.
    - RFC 2254 - adds filter extensions and improves escaping.
