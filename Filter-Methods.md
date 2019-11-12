@@ -1,3 +1,11 @@
+### `bool Any()`
+Shorthand for `.Matches("*")` or `.StartsWith(String.Empty)`.
+
+```c#
+(Model m) => m.Email.Any();    // (email=*)
+(Model m) => m["email"].Any(); // (email=*)
+```
+
 ### `bool Contains(string substr)`
 ### `bool EndsWith(string substr)`
 ### `bool StartsWith(string substr)`
@@ -8,6 +16,7 @@ These methods check whether the LDAP property contains a value that contains the
 (Model m) => m.SomeProp.Contains("something"); // (someprop=*something*)
 (Model m) => m.Mail.EndsWith("@example.com");  // (mail=*@example.com)
 (Model m) => m.Name.StartsWith("will");        // (name=will*)
+(Model m) => m["name"].StartsWith("will");     // (name=will*)
 ```
 
 ### `bool Matches(this string val, string expr)`
